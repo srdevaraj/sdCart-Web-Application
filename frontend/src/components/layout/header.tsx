@@ -184,215 +184,69 @@ export function Header() {
       </div>
 
       {/* ============================================================
-          PREMIUM 3D MAIN HEADER
+          MAIN HEADER
       ============================================================ */}
-      <div className="site-header relative border-b border-slate-200/70 bg-white/80 shadow-[0_8px_40px_rgba(15,23,42,0.07)] backdrop-blur-2xl dark:border-slate-800/70 dark:bg-slate-950/80">
-        {/* ==========================================================
-            AMBIENT LIGHTING
-        ========================================================== */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {/* Left blue glow */}
-          <div className="nav-ambient-blue absolute -left-24 top-1/2 h-32 w-72 -translate-y-1/2 rounded-full bg-blue-500/[0.07] blur-3xl" />
-
-          {/* Right violet glow */}
-          <div className="nav-ambient-violet absolute -right-24 top-1/2 h-32 w-72 -translate-y-1/2 rounded-full bg-violet-500/[0.07] blur-3xl" />
-
-          {/* Top reflection */}
-          <div className="nav-reflection absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-white/10" />
-
-          {/* Moving glass light */}
-          <div className="nav-light-sweep absolute inset-y-0 left-0 w-1/4" />
-        </div>
-
-        {/* ==========================================================
-            HEADER CONTENT
-        ========================================================== */}
-        <div className="relative container flex min-h-[74px] items-center gap-3 py-2 sm:gap-5">
-          {/* ========================================================
-              MOBILE MENU
-          ======================================================== */}
-          <button
-            type="button"
-            className={cn(
-              'nav-action group relative inline-flex h-10 w-10 shrink-0',
-              'items-center justify-center overflow-hidden',
-              'rounded-xl border border-slate-200/80',
-              'bg-white/70 shadow-sm backdrop-blur-xl',
-              'transition-all duration-300',
-              'hover:-translate-y-0.5',
-              'hover:border-blue-200',
-              'hover:bg-blue-50/80',
-              'hover:shadow-[0_10px_25px_rgba(37,99,235,0.14)]',
-              'active:translate-y-0 active:scale-95',
-              'lg:hidden',
-              'dark:border-slate-800',
-              'dark:bg-slate-900/70',
-              'dark:hover:border-blue-800',
-              'dark:hover:bg-blue-950/30',
-            )}
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-expanded={mobileOpen}
-            aria-label="Toggle menu"
-          >
-            <span className="nav-button-shine pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-            {mobileOpen ? (
-              <X className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:rotate-90" />
-            ) : (
-              <Menu className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
-            )}
-          </button>
-
-          {/* ========================================================
-              3D LOGO
-          ======================================================== */}
-          <div
-            className="nav-logo group relative shrink-0"
-            style={{ perspective: '1200px' }}
-          >
-            {/* Logo glow */}
-            <div className="pointer-events-none absolute -inset-5 rounded-3xl bg-blue-500/10 opacity-0 blur-2xl transition-all duration-500 group-hover:opacity-100" />
-
-            {/* Logo 3D body */}
-            <div
-              className={cn(
-                'relative rounded-2xl px-1 py-1',
-                '[transform-style:preserve-3d]',
-                'transition-all duration-500 ease-out',
-                'group-hover:[transform:rotateX(5deg)_rotateY(-8deg)_translateY(-2px)]',
-                'group-hover:drop-shadow-[0_15px_20px_rgba(37,99,235,0.16)]',
-              )}
+      <div className="border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
+        <div className="container flex h-16 items-center justify-between gap-4">
+          {/* Left: Mobile Menu + Brand Logo */}
+          <div className="flex items-center gap-2.5 lg:flex-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 rounded-full text-foreground lg:hidden"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-expanded={mobileOpen}
+              aria-label="Toggle menu"
             >
-              {/* Logo highlight */}
-              <span className="pointer-events-none absolute left-2 right-2 top-1 h-px rounded-full bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 dark:via-white/20" />
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </Button>
 
-              <Logo />
-            </div>
+            <Logo className="[&_img]:h-10 [&_img]:w-10 [&_img]:rounded-xl transition-opacity duration-200 hover:opacity-85" />
           </div>
 
-          {/* ========================================================
-              DESKTOP NAVIGATION
-          ======================================================== */}
+          {/* Center: Desktop Navigation */}
           <nav
             aria-label="Main"
-            className="hidden items-center lg:flex"
+            className="hidden items-center justify-center lg:flex"
           >
-            <div
-              className={cn(
-                'nav-navigation relative flex items-center gap-1',
-                'rounded-2xl border border-slate-200/70',
-                'bg-white/55 p-1',
-                'shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_25px_rgba(15,23,42,0.05)]',
-                'backdrop-blur-xl',
-                'dark:border-slate-800/80',
-                'dark:bg-slate-900/55',
-                'dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_8px_25px_rgba(0,0,0,0.2)]',
-              )}
-            >
+            <div className="flex items-center gap-1 rounded-full border border-border/60 bg-muted/50 p-1 shadow-sm">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
+                  end={link.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'nav-link group relative',
-                      'flex items-center justify-center',
-                      'rounded-xl px-4 py-2.5',
-                      'text-sm font-medium',
-                      'transition-all duration-300 ease-out',
-                      'focus-visible:outline-none',
-                      'focus-visible:ring-2',
-                      'focus-visible:ring-blue-500/50',
-                      'focus-visible:ring-offset-2',
-                      'dark:focus-visible:ring-offset-slate-950',
-
+                      'rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                       isActive
-                        ? 'text-blue-700 dark:text-blue-300'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white',
+                        ? 'bg-background font-semibold text-primary shadow-sm ring-1 ring-border/50'
+                        : 'text-muted-foreground hover:bg-background/60 hover:text-foreground',
                     )
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      {/* Active / hover surface */}
-                      <span
-                        className={cn(
-                          'pointer-events-none absolute inset-0 rounded-xl',
-                          'transition-all duration-300',
-                          isActive
-                            ? ['nav-active-surface', 'opacity-100']
-                            : [
-                                'bg-slate-100/70',
-                                'opacity-0',
-                                'group-hover:opacity-100',
-                                'dark:bg-slate-800/70',
-                              ],
-                        )}
-                      />
-
-                      {/* Active top reflection */}
-                      {isActive && (
-                        <span className="pointer-events-none absolute inset-x-3 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-blue-400/70 to-transparent" />
-                      )}
-
-                      {/* Nav text */}
-                      <span
-                        className={cn(
-                          'relative z-10 transition-transform duration-300',
-                          'group-hover:-translate-y-[1px]',
-                          isActive && 'font-semibold',
-                        )}
-                      >
-                        {link.label}
-                      </span>
-
-                      {/* Active glow dot */}
-                      {isActive && (
-                        <span
-                          className={cn(
-                            'absolute bottom-0 left-1/2',
-                            'h-1 w-1',
-                            '-translate-x-1/2 translate-y-1/2',
-                            'rounded-full',
-                            'bg-blue-500',
-                            'shadow-[0_0_5px_rgba(59,130,246,0.8),0_0_12px_rgba(59,130,246,0.5)]',
-                          )}
-                        />
-                      )}
-
-                      {/* Hover light */}
-                      <span className="nav-link-light pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    </>
-                  )}
+                  {link.label}
                 </NavLink>
               ))}
             </div>
           </nav>
 
-          {/* ========================================================
-              SPACER
-          ======================================================== */}
-          <div className="ml-auto" />
-
-          {/* ========================================================
-              RIGHT ACTIONS
-          ======================================================== */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* ======================================================
-                SEARCH
-            ====================================================== */}
+          {/* Right: Search, Wishlist, Cart & Account Actions */}
+          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:flex-1">
+            {/* Search */}
             {searchOpen ? (
               <form
                 onSubmit={submitSearch}
-                className={cn(
-                  'flex items-center gap-1.5',
-                  'animate-in slide-in-from-right-2 fade-in',
-                  'duration-300',
-                )}
+                className="flex items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200"
                 role="search"
               >
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
                   <Input
                     autoFocus
@@ -400,28 +254,14 @@ export function Header() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search products..."
                     aria-label="Search products"
-                    className={cn(
-                      'h-10 w-40 rounded-xl border-slate-200',
-                      'bg-slate-50/80 pl-9 pr-3',
-                      'shadow-inner transition-all duration-300',
-                      'focus:w-48 focus:border-blue-400',
-                      'focus:ring-4 focus:ring-blue-500/10',
-                      'sm:w-56 sm:focus:w-64',
-                      'dark:border-slate-800 dark:bg-slate-900',
-                    )}
+                    className="h-9 w-40 rounded-full border-border bg-muted/50 pl-9 pr-3 text-sm transition-all duration-200 focus-visible:w-48 focus-visible:bg-background sm:w-48 sm:focus-visible:w-56"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   size="icon"
-                  className={cn(
-                    'h-10 w-10 rounded-xl',
-                    'shadow-lg shadow-blue-500/20',
-                    'transition-all duration-300',
-                    'hover:-translate-y-0.5 hover:shadow-blue-500/30',
-                    'active:scale-95',
-                  )}
+                  className="h-9 w-9 shrink-0 rounded-full shadow-sm"
                   aria-label="Search"
                 >
                   <Search className="h-4 w-4" />
@@ -432,7 +272,7 @@ export function Header() {
                   variant="ghost"
                   size="icon"
                   onClick={() => setSearchOpen(false)}
-                  className="h-10 w-10 rounded-xl transition-all duration-300 hover:rotate-90 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="h-9 w-9 shrink-0 rounded-full text-muted-foreground hover:text-foreground"
                   aria-label="Close search"
                 >
                   <X className="h-4 w-4" />
@@ -444,117 +284,57 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setSearchOpen(true)}
-                className={cn(
-                  'group h-10 w-10 rounded-xl',
-                  'border border-transparent',
-                  'transition-all duration-300',
-                  'hover:-translate-y-0.5 hover:border-slate-200',
-                  'hover:bg-white hover:shadow-lg',
-                  'dark:hover:border-slate-800 dark:hover:bg-slate-900',
-                )}
+                className="h-9 w-9 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
                 aria-label="Open search"
               >
-                <Search className="h-[19px] w-[19px] transition-transform duration-300 group-hover:scale-110" />
+                <Search className="h-[18px] w-[18px]" />
               </Button>
             )}
 
-            {/* ======================================================
-                WISHLIST
-            ====================================================== */}
+            {/* Wishlist */}
             <Button
               asChild
               variant="ghost"
               size="icon"
-              className={cn(
-                'group h-10 w-10 rounded-xl',
-                'border border-transparent',
-                'transition-all duration-300',
-                'hover:-translate-y-0.5 hover:border-rose-100',
-                'hover:bg-rose-50 hover:shadow-[0_8px_20px_rgba(244,63,94,0.12)]',
-                'dark:hover:border-rose-900/50 dark:hover:bg-rose-950/20',
-              )}
+              className="group h-9 w-9 rounded-full text-muted-foreground hover:bg-rose-500/10 hover:text-rose-500"
               aria-label="Wishlist"
             >
               <Link to="/account/wishlist">
-                <Heart className="h-[19px] w-[19px] transition-all duration-300 group-hover:scale-110 group-hover:fill-rose-500 group-hover:text-rose-500" />
+                <Heart className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105" />
               </Link>
             </Button>
 
-            {/* ======================================================
-                CART
-            ====================================================== */}
+            {/* Cart */}
             <Button
               asChild
               variant="ghost"
               size="icon"
-              className={cn(
-                'group relative h-10 w-10 rounded-xl',
-                'border border-transparent',
-                'transition-all duration-300',
-                'hover:-translate-y-0.5 hover:border-blue-100',
-                'hover:bg-blue-50 hover:shadow-[0_8px_20px_rgba(37,99,235,0.12)]',
-                'dark:hover:border-blue-900/50 dark:hover:bg-blue-950/20',
-              )}
+              className="group relative h-9 w-9 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               aria-label={`Cart, ${cartCount} items`}
             >
               <Link to="/cart">
-                <ShoppingCart className="h-[19px] w-[19px] transition-transform duration-300 group-hover:scale-110" />
+                <ShoppingCart className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105" />
 
                 {cartCount > 0 && (
-                  <span
-                    className={cn(
-                      'absolute -right-1 -top-1',
-                      'flex h-[18px] min-w-[18px]',
-                      'items-center justify-center',
-                      'rounded-full border-2 border-white',
-                      'bg-gradient-to-br from-blue-500 to-indigo-600',
-                      'px-1 text-[9px] font-bold text-white',
-                      'shadow-lg shadow-blue-500/30',
-                      'animate-in zoom-in duration-300',
-                      'dark:border-slate-950',
-                    )}
-                  >
+                  <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-background bg-primary px-1 text-[10px] font-bold text-primary-foreground shadow-sm">
                     {cartCount > 99 ? '99+' : cartCount}
                   </span>
                 )}
               </Link>
             </Button>
 
-            {/* ======================================================
-                AUTHENTICATED USER
-            ====================================================== */}
+            {/* Authenticated User / Guest Actions */}
             {isAuthed && user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="group relative ml-1 h-10 w-10 rounded-full"
+                    className="ml-0.5 h-9 w-9 rounded-full p-0"
                     aria-label="Account menu"
                   >
-                    {/* Avatar glow */}
-                    <span className="absolute inset-0 rounded-full bg-blue-500/20 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
-
-                    {/* 3D avatar */}
-                    <span
-                      className={cn(
-                        'relative flex h-9 w-9 items-center justify-center',
-                        'rounded-full',
-                        'border border-white/80',
-                        'bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-600',
-                        'text-xs font-bold text-white',
-                        'shadow-[0_5px_15px_rgba(37,99,235,0.3)]',
-                        'transition-all duration-300',
-                        'group-hover:-translate-y-0.5',
-                        'group-hover:rotate-3',
-                        'group-hover:shadow-[0_10px_25px_rgba(37,99,235,0.4)]',
-                        'dark:border-slate-800',
-                      )}
-                    >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-sm ring-2 ring-primary/15 transition-transform duration-200 hover:scale-105">
                       {getInitials(user.firstName, user.lastName)}
-
-                      {/* Highlight */}
-                      <span className="pointer-events-none absolute left-1 top-1 h-2 w-2 rounded-full bg-white/50 blur-[1px]" />
                     </span>
                   </Button>
                 </DropdownMenuTrigger>
@@ -562,35 +342,20 @@ export function Header() {
                 <DropdownMenuContent
                   align="end"
                   sideOffset={10}
-                  className={cn(
-                    'w-64 rounded-2xl border-slate-200/80 p-2',
-                    'bg-white/95 shadow-[0_20px_60px_rgba(15,23,42,0.15)]',
-                    'backdrop-blur-xl',
-                    'animate-in zoom-in-95 slide-in-from-top-2',
-                    'dark:border-slate-800 dark:bg-slate-950/95',
-                  )}
+                  className="w-64 rounded-2xl border-border/80 bg-popover/95 p-2 shadow-xl backdrop-blur-xl"
                 >
-                  {/* User information */}
-                  <DropdownMenuLabel className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
+                  <DropdownMenuLabel className="rounded-xl bg-muted/60 p-3">
                     <div className="flex items-center gap-3">
-                      <div
-                        className={cn(
-                          'flex h-10 w-10 shrink-0 items-center justify-center',
-                          'rounded-xl',
-                          'bg-gradient-to-br from-blue-500 to-indigo-600',
-                          'text-xs font-bold text-white',
-                          'shadow-lg shadow-blue-500/20',
-                        )}
-                      >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-xs font-bold text-primary-foreground shadow-sm">
                         {getInitials(user.firstName, user.lastName)}
                       </div>
 
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                        <div className="truncate text-sm font-semibold text-foreground">
                           {`${user.firstName} ${user.lastName}`}
                         </div>
 
-                        <div className="truncate text-xs font-normal text-slate-500 dark:text-slate-400">
+                        <div className="truncate text-xs font-normal text-muted-foreground">
                           {user.email}
                         </div>
                       </div>
@@ -599,32 +364,29 @@ export function Header() {
 
                   <DropdownMenuSeparator className="my-2" />
 
-                  {/* Profile */}
                   <DropdownMenuItem
                     asChild
-                    className="cursor-pointer rounded-xl px-3 py-2.5 transition-colors focus:bg-blue-50 dark:focus:bg-blue-950/30"
+                    className="cursor-pointer rounded-xl px-3 py-2.5"
                   >
                     <Link to="/account/profile">
-                      <UserIcon className="mr-2 h-4 w-4 text-blue-500" />
+                      <UserIcon className="mr-2 h-4 w-4 text-primary" />
                       Profile
                     </Link>
                   </DropdownMenuItem>
 
-                  {/* Orders */}
                   <DropdownMenuItem
                     asChild
-                    className="cursor-pointer rounded-xl px-3 py-2.5 transition-colors focus:bg-blue-50 dark:focus:bg-blue-950/30"
+                    className="cursor-pointer rounded-xl px-3 py-2.5"
                   >
                     <Link to="/account/orders">
-                      <Package className="mr-2 h-4 w-4 text-indigo-500" />
+                      <Package className="mr-2 h-4 w-4 text-primary" />
                       My Orders
                     </Link>
                   </DropdownMenuItem>
 
-                  {/* Wishlist */}
                   <DropdownMenuItem
                     asChild
-                    className="cursor-pointer rounded-xl px-3 py-2.5 transition-colors focus:bg-rose-50 dark:focus:bg-rose-950/30"
+                    className="cursor-pointer rounded-xl px-3 py-2.5"
                   >
                     <Link to="/account/wishlist">
                       <Heart className="mr-2 h-4 w-4 text-rose-500" />
@@ -632,14 +394,13 @@ export function Header() {
                     </Link>
                   </DropdownMenuItem>
 
-                  {/* Admin */}
                   {isAdminUser(user) && (
                     <>
                       <DropdownMenuSeparator className="my-2" />
 
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl bg-blue-50/70 px-3 py-2.5 font-medium text-blue-700 transition-colors focus:bg-blue-100 dark:bg-blue-950/30 dark:text-blue-300 dark:focus:bg-blue-950/50"
+                        className="cursor-pointer rounded-xl bg-primary/10 px-3 py-2.5 font-medium text-primary focus:bg-primary/15"
                       >
                         <Link to="/admin">
                           <LayoutDashboard className="mr-2 h-4 w-4" />
@@ -651,10 +412,9 @@ export function Header() {
 
                   <DropdownMenuSeparator className="my-2" />
 
-                  {/* Logout */}
                   <DropdownMenuItem
                     onClick={() => void handleLogout()}
-                    className="cursor-pointer rounded-xl px-3 py-2.5 text-rose-600 transition-colors focus:bg-rose-50 focus:text-rose-700 dark:text-rose-400 dark:focus:bg-rose-950/30"
+                    className="cursor-pointer rounded-xl px-3 py-2.5 text-destructive focus:bg-destructive/10 focus:text-destructive"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
                     Sign out
@@ -662,15 +422,12 @@ export function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              /* ====================================================
-                 GUEST ACTIONS
-              ==================================================== */
-              <div className="hidden items-center gap-2 sm:flex">
+              <div className="hidden items-center gap-1.5 pl-1 sm:flex">
                 <Button
                   asChild
                   variant="ghost"
                   size="sm"
-                  className="rounded-xl px-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="h-9 rounded-full px-4 text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
                   <Link to="/login">Sign in</Link>
                 </Button>
@@ -678,15 +435,7 @@ export function Header() {
                 <Button
                   asChild
                   size="sm"
-                  className={cn(
-                    'rounded-xl px-4',
-                    'bg-gradient-to-r from-blue-600 to-indigo-600',
-                    'shadow-lg shadow-blue-500/20',
-                    'transition-all duration-300',
-                    'hover:-translate-y-0.5',
-                    'hover:shadow-xl hover:shadow-blue-500/30',
-                    'active:scale-95',
-                  )}
+                  className="h-9 rounded-full px-4 text-sm font-semibold shadow-sm"
                 >
                   <Link to="/register">Create account</Link>
                 </Button>
@@ -700,59 +449,42 @@ export function Header() {
           MOBILE MENU
       ============================================================ */}
       {mobileOpen && (
-        <div className="border-b border-slate-200/80 bg-white/95 shadow-xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
+        <div className="border-b border-border/60 bg-background/95 shadow-lg backdrop-blur-xl lg:hidden">
           <nav
             aria-label="Mobile"
             className="container flex flex-col gap-1 py-4"
           >
-            {NAV_LINKS.map((link, index) => (
+            {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'group flex items-center justify-between',
-                    'rounded-xl px-4 py-3',
-                    'text-sm font-medium',
-                    'transition-all duration-300',
-                    'animate-in slide-in-from-top-2 fade-in',
-                    'hover:translate-x-1',
-                    'hover:bg-slate-100',
-                    'dark:hover:bg-slate-900',
-                    isActive &&
-                      'bg-blue-50 text-blue-700 shadow-sm dark:bg-blue-950/30 dark:text-blue-300',
+                    'flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-primary/10 font-semibold text-primary'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                   )
                 }
-                style={{
-                  animationDelay: `${index * 40}ms`,
-                }}
               >
                 {({ isActive }) => (
                   <>
                     <span>{link.label}</span>
-
-                    <ArrowUpRight
-                      className={cn(
-                        'h-4 w-4 opacity-0 transition-all duration-300',
-                        'group-hover:translate-x-0.5',
-                        'group-hover:-translate-y-0.5',
-                        'group-hover:opacity-100',
-                        isActive && 'opacity-100',
-                      )}
-                    />
+                    {isActive && <ArrowUpRight className="h-4 w-4 text-primary" />}
                   </>
                 )}
               </NavLink>
             ))}
 
             {!isAuthed && (
-              <div className="mt-3 flex gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <div className="mt-3 flex gap-2 border-t border-border pt-4">
                 <Button
                   asChild
                   variant="outline"
                   size="sm"
-                  className="h-11 flex-1 rounded-xl"
+                  className="h-10 flex-1 rounded-full"
                 >
                   <Link
                     to="/login"
@@ -765,7 +497,7 @@ export function Header() {
                 <Button
                   asChild
                   size="sm"
-                  className="h-11 flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-blue-500/20"
+                  className="h-10 flex-1 rounded-full shadow-sm"
                 >
                   <Link
                     to="/register"
