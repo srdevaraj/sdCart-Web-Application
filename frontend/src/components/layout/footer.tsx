@@ -13,8 +13,6 @@ import {
   Headphones,
   ArrowUp,
   ChevronDown,
-  Send,
-  CheckCircle2,
   Clock,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -78,8 +76,6 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   const prefersReducedMotion = useReducedMotion()
-  const [emailInput, setEmailInput] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     Shop: false,
     Account: false,
@@ -92,17 +88,6 @@ export function Footer() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const handleSubscribe = () => {
-    setIsSubmitting(true)
-    setTimeout(() => {
-      import('sonner').then(({ toast }) => {
-        toast.success('Thanks! Newsletter coming soon.')
-      })
-      setIsSubmitting(false)
-      setEmailInput('')
-    }, 400)
   }
 
   return (
@@ -170,9 +155,9 @@ export function Footer() {
         {/* ================================================================
            2. MAIN FOOTER CONTENT GRID
         ================================================================ */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8 pb-12">
-          {/* BRAND & CONTACT COLUMN (4 cols) */}
-          <div className="lg:col-span-4 space-y-6">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12 pb-12">
+          {/* BRAND & CONTACT COLUMN (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               {/* Premium Logo Presentation */}
               <div className="relative inline-block group">
@@ -182,7 +167,7 @@ export function Footer() {
                 />
                 <Logo className="relative flex items-center gap-3 font-bold text-lg [&_img]:h-11 sm:[&_img]:h-14 [&_img]:w-auto [&_img]:object-contain [&_img]:rounded-xl drop-shadow-[0_6px_20px_rgba(99,102,241,0.35)] transition-transform duration-300 group-hover:scale-105" />
               </div>
-              <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
+              <p className="text-sm leading-relaxed text-slate-400 max-w-md">
                 sdCart is your premier destination for next-generation tech, modern fashion, and home essentials. Elevate your shopping experience with smart choices.
               </p>
             </div>
@@ -244,8 +229,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* DESKTOP & MOBILE NAVIGATION COLUMNS (5 cols) */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
+          {/* DESKTOP & MOBILE NAVIGATION COLUMNS (7 cols) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 lg:pl-8 lg:pt-2">
             <AccordionColumn
               title="Shop"
               links={SHOP_LINKS}
@@ -265,73 +250,13 @@ export function Footer() {
               onToggle={() => toggleSection('Company')}
             />
           </div>
-
-          {/* NEWSLETTER CARD COLUMN (3 cols) */}
-          <div className="lg:col-span-3">
-            <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 via-slate-900/60 to-primary/10 p-6 shadow-xl backdrop-blur-xl">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/15 blur-2xl"
-              />
-              <div className="flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-wider mb-2">
-                <span>Stay In The Loop</span>
-              </div>
-              <h3 className="text-base font-bold text-slate-100">Subscribe to Deals</h3>
-              <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                Get exclusive drops, secret discount codes, and weekly tech & fashion highlights delivered straight to your inbox.
-              </p>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  handleSubscribe()
-                }}
-                className="mt-4 space-y-2.5"
-              >
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
-                  <input
-                    type="email"
-                    required
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="Enter your email address..."
-                    aria-label="Email for newsletter"
-                    className="h-10 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 pl-9 pr-3 text-xs text-slate-100 backdrop-blur-md transition-all duration-300 placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  />
-                </div>
-                <MagneticHover strength={0.2} className="w-full">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="group relative flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground shadow-md transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70"
-                  >
-                    {isSubmitting ? (
-                      <span className="flex items-center gap-1.5">
-                        <span className="h-3 w-3 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
-                        Subscribing...
-                      </span>
-                    ) : (
-                      <>
-                        <span>Subscribe Now</span>
-                        <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-                      </>
-                    )}
-                  </button>
-                </MagneticHover>
-                <p className="text-[11px] text-slate-400/80 text-center flex items-center justify-center gap-1">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-400" /> No spam. Unsubscribe anytime.
-                </p>
-              </form>
-            </div>
-          </div>
         </div>
 
         {/* ================================================================
            3. BOTTOM BAR (Sole Content: Centered Copyright + Back to Top)
         ================================================================ */}
         <div className="relative pt-6 border-t border-slate-800/80 flex items-center justify-center min-h-[52px]">
-          <p className="text-center text-xs text-slate-400 font-medium">
+          <p className="text-center text-xs text-slate-400 font-medium pr-12 sm:px-12">
             © {new Date().getFullYear()} <span className="font-semibold text-slate-200">sdCart</span>. All rights reserved. Designed for smart shoppers.
           </p>
 
