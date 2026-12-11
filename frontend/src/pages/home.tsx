@@ -1,13 +1,12 @@
 import { HeroSection } from '@/components/home/hero-section'
 import { CategorySection } from '@/components/home/category-section'
-import { BenefitsSection } from '@/components/home/benefits-section'
+import { ThankYouSection } from '@/components/home/thank-you-section'
 import { ProductSection } from '@/components/product/product-section'
 import { useCategories, useProducts } from '@/features/products/hooks'
 
 export default function HomePage() {
   const featured = useProducts({ featured: true, size: 8 })
   const newArrivals = useProducts({ sort: 'createdAt,desc', size: 8 })
-  const bestSellers = useProducts({ sort: 'reviewCount,desc', size: 8 })
   const trending = useProducts({ sort: 'averageRating,desc', size: 8 })
   const categories = useCategories(false)
 
@@ -44,18 +43,9 @@ export default function HomePage() {
           query={newArrivals}
           className="rounded-3xl bg-muted/40 p-6 sm:p-10"
         />
-
-        <ProductSection
-          eyebrow="Best sellers"
-          title="The people's choice"
-          subtitle="The products everyone is buying right now."
-          viewAllTo="/products?sort=reviewCount,desc"
-          variant="ranked"
-          query={bestSellers}
-        />
       </div>
 
-      <BenefitsSection />
+      <ThankYouSection />
     </>
   )
 }

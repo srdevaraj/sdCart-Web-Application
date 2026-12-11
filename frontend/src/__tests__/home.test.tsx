@@ -80,9 +80,11 @@ describe('HomePage smoke', () => {
     expect(await screen.findAllByText('Wireless Headphones')).toBeTruthy()
     expect(screen.getAllByText('₹249.99').length).toBeGreaterThan(0)
     expect(screen.queryByText('WELCOME10')).not.toBeInTheDocument()
-    expect(screen.getByText('A store designed around you')).toBeInTheDocument()
-    // All four product queries + categories are issued exactly once each.
-    expect(productService.list).toHaveBeenCalledTimes(4)
+    expect(screen.queryByText("The people's choice")).not.toBeInTheDocument()
+    expect(screen.getByText('For being a valuable customer')).toBeInTheDocument()
+    expect(screen.getByText('With love,')).toBeInTheDocument()
+    // All three product queries + categories are issued exactly once each.
+    expect(productService.list).toHaveBeenCalledTimes(3)
     expect(catalogService.getCategories).toHaveBeenCalledTimes(1)
   })
 
