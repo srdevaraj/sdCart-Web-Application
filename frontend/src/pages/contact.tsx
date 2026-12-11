@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Clock, Mail, MapPin, Phone, Send, Sparkles, CheckCircle2 } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, Send, CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -66,7 +66,6 @@ export default function ContactPage() {
         <MotionReveal>
           <header className="mx-auto max-w-2xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border bg-muted/60 px-3.5 py-1 text-xs font-semibold text-primary backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" />
               <span>We're Here to Help</span>
             </div>
             <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">

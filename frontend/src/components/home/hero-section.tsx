@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  Sparkles,
   Star,
   Truck,
 } from 'lucide-react'
@@ -498,9 +497,6 @@ export function HeroSection({
                   transition={{ duration: 0.32, delay: TEXT_STAGGER_DELAY_S }}
                   className="flex items-center gap-2"
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-primary shadow-sm ring-1 ring-primary/20">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                  </span>
                   <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-primary">
                     {activeSlide.eyebrow}
                   </span>
@@ -935,8 +931,7 @@ function HeroBannerCard({
 
           {/* Top Left Badge (Curated Highlight) */}
           <div className="absolute left-3.5 top-3.5 z-20">
-            <span className="glass-surface inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-foreground shadow-md backdrop-blur-md border border-white/20 dark:border-white/10">
-              <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden />
+            <span className="glass-surface inline-flex items-center rounded-xl px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-foreground shadow-md backdrop-blur-md border border-white/20 dark:border-white/10">
               {slide.badgeText}
             </span>
           </div>
@@ -1146,11 +1141,7 @@ function TrustItem({
 function HeroFallback({ badgeText }: { badgeText?: string }) {
   return (
     <div className="flex h-full min-h-[280px] flex-col items-center justify-center px-6 text-center bg-gradient-to-br from-card/90 to-muted/50">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 shadow-inner ring-1 ring-primary/20">
-        <Sparkles className="h-7 w-7 text-primary animate-pulse" aria-hidden />
-      </div>
-
-      <p className="mt-4 font-display text-lg font-bold text-foreground">
+      <p className="font-display text-lg font-bold text-foreground">
         {badgeText ?? 'New arrivals, curated weekly'}
       </p>
 

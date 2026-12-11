@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ShieldCheck,
   PackageCheck,
-  Sparkles,
   CheckCircle2,
   Cpu,
   Shirt,
@@ -113,7 +112,6 @@ export default function AboutPage() {
           <MotionReveal>
             <div className="mx-auto max-w-3xl text-center">
               <div className="inline-flex items-center gap-2 rounded-full border bg-muted/60 px-3.5 py-1 text-xs font-semibold text-primary backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
                 <span>Our Story & Mission</span>
               </div>
               <h1
@@ -283,8 +281,6 @@ export default function AboutPage() {
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
                 <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-accent-glow/20 blur-3xl" />
-                <Sparkles className="absolute left-[10%] top-10 h-6 w-6 animate-float text-white/30" />
-                <Sparkles className="absolute bottom-10 right-[12%] h-7 w-7 animate-float-slow text-white/20" />
               </div>
 
               <div className="relative mx-auto max-w-2xl">

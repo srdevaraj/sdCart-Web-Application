@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Copy, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Copy } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { MotionReveal } from '@/components/common/motion'
@@ -24,11 +24,6 @@ export function PromoSection() {
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
             <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-[hsl(var(--accent-glow)/0.2)] blur-3xl" />
-
-            {/* Animated sparkles */}
-            <Sparkles className="absolute left-[12%] top-10 h-6 w-6 animate-float text-white/30" />
-            <Sparkles className="absolute bottom-12 right-[14%] h-8 w-8 animate-float-slow text-white/20" />
-            <Sparkles className="absolute right-[30%] top-8 h-4 w-4 animate-float text-white/15" style={{ animationDelay: '1s' }} />
 
             {/* Animated gradient border glow */}
             <div

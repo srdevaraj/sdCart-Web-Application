@@ -13,7 +13,6 @@ import {
   Headphones,
   ArrowUp,
   ChevronDown,
-  Sparkles,
   Send,
   CheckCircle2,
   Clock,
@@ -275,7 +274,6 @@ export function Footer() {
                 className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/15 blur-2xl"
               />
               <div className="flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-wider mb-2">
-                <Sparkles className="h-4 w-4 animate-pulse" />
                 <span>Stay In The Loop</span>
               </div>
               <h3 className="text-base font-bold text-slate-100">Subscribe to Deals</h3>

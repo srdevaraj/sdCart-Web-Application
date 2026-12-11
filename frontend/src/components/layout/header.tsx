@@ -10,7 +10,6 @@ import {
   ShoppingCart,
   User as UserIcon,
   X,
-  Sparkles,
   ArrowUpRight,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -102,12 +101,6 @@ export function Header() {
           <div className="announcement-marquee flex shrink-0 items-center whitespace-nowrap">
             {/* Announcement 1 */}
             <div className="announcement-item flex items-center gap-3 px-10 text-[11px] font-medium tracking-wide sm:text-xs">
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-yellow-400/20" />
-
-                <Sparkles className="relative h-3.5 w-3.5 text-yellow-300 drop-shadow-[0_0_7px_rgba(253,224,71,0.8)]" />
-              </span>
-
               <span className="text-white/90">
                 Free shipping on orders over{' '}
                 <span className="announcement-gradient-text font-bold">
@@ -115,7 +108,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="text-white/75">
                 30-day{' '}
@@ -124,7 +117,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="font-semibold text-cyan-300">
                 Shop smarter. Live better.
@@ -135,12 +128,6 @@ export function Header() {
 
             {/* Announcement 2 */}
             <div className="announcement-item flex items-center gap-3 px-10 text-[11px] font-medium tracking-wide sm:text-xs">
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-yellow-400/20" />
-
-                <Sparkles className="relative h-3.5 w-3.5 text-yellow-300 drop-shadow-[0_0_7px_rgba(253,224,71,0.8)]" />
-              </span>
-
               <span className="text-white/90">
                 Free shipping on orders over{' '}
                 <span className="announcement-gradient-text font-bold">
@@ -148,7 +135,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="text-white/75">
                 30-day{' '}
@@ -157,7 +144,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="font-semibold text-cyan-300">
                 Shop smarter. Live better.
@@ -168,12 +155,6 @@ export function Header() {
 
             {/* Announcement 3 */}
             <div className="announcement-item flex items-center gap-3 px-10 text-[11px] font-medium tracking-wide sm:text-xs">
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-yellow-400/20" />
-
-                <Sparkles className="relative h-3.5 w-3.5 text-yellow-300 drop-shadow-[0_0_7px_rgba(253,224,71,0.8)]" />
-              </span>
-
               <span className="text-white/90">
                 Free shipping on orders over{' '}
                 <span className="announcement-gradient-text font-bold">
@@ -181,7 +162,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="text-white/75">
                 30-day{' '}
@@ -190,7 +171,7 @@ export function Header() {
                 </span>
               </span>
 
-              <span className="announcement-separator">✦</span>
+              <span className="announcement-separator">•</span>
 
               <span className="font-semibold text-cyan-300">
                 Shop smarter. Live better.

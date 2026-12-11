@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Sparkles, WifiOff, AlertTriangle, RefreshCw, Home, ChevronDown, ChevronUp } from 'lucide-react'
+import { WifiOff, AlertTriangle, RefreshCw, Home, ChevronDown, ChevronUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import clogo from '../../../assets/clogo.png'
 import type { ErrorCategory } from '@/utils/error-utils'
@@ -104,7 +104,7 @@ export function ErrorFallbackView({
           {category === 'chunk' && (
             <div className="flex flex-col items-center">
               <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-8 ring-primary/5">
-                <Sparkles className="h-8 w-8 animate-pulse" aria-hidden="true" />
+                <RefreshCw className="h-8 w-8" aria-hidden="true" />
               </div>
               <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 {isAutoReloading ? 'Updating sdCart…' : 'New Version Available'}

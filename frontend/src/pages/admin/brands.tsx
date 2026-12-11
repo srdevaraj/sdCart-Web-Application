@@ -11,7 +11,6 @@ import {
   ImageIcon,
   Pencil,
   Plus,
-  Sparkles,
   Tags,
   Trash2,
 } from 'lucide-react'
@@ -92,7 +91,6 @@ export default function AdminBrandsPage() {
           <div className="relative flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
                 Catalog management
               </div>
 

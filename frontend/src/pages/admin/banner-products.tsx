@@ -1,4 +1,4 @@
-import { Ban, ImageOff, Info, Sparkles, Trash2 } from 'lucide-react'
+import { Ban, ImageOff, Info, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -46,7 +46,6 @@ export default function AdminBannerProductsPage() {
           <div className="flex items-center gap-2">
             <h1 className="font-display text-2xl font-bold tracking-tight">Banner Products</h1>
             <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-              <Sparkles className="h-3 w-3" />
               Hero Rotation
             </span>
           </div>
