@@ -8,10 +8,6 @@ import {
   ShieldCheck,
   PackageCheck,
   CheckCircle2,
-  Cpu,
-  Shirt,
-  Home as HomeIcon,
-  Dumbbell,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/common/section-heading'
@@ -19,7 +15,6 @@ import {
   MotionReveal,
   StaggerContainer,
   StaggerItem,
-  MagneticHover,
 } from '@/components/common/motion'
 
 const VALUES = [
@@ -54,33 +49,6 @@ const VALUES = [
     gradient: 'from-emerald-500/15 via-teal-500/10 to-transparent',
     iconColor: 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400',
     borderHover: 'hover:border-emerald-500/40',
-  },
-]
-
-const FOCUS_CATEGORIES = [
-  {
-    icon: Cpu,
-    name: 'Electronics',
-    desc: 'Smart devices, laptops, audio & accessories engineered for modern life.',
-    to: '/products?category=electronics',
-  },
-  {
-    icon: Shirt,
-    name: 'Fashion & Apparel',
-    desc: 'Versatile, high-quality essentials crafted for comfort and longevity.',
-    to: '/products?category=clothing',
-  },
-  {
-    icon: HomeIcon,
-    name: 'Home & Kitchen',
-    desc: 'Thoughtfully designed kitchenware, decor and daily living essentials.',
-    to: '/products?category=home-kitchen',
-  },
-  {
-    icon: Dumbbell,
-    name: 'Sports & Active',
-    desc: 'Performance gear and activewear built to keep pace with your goals.',
-    to: '/products?category=sports',
   },
 ]
 
@@ -230,99 +198,6 @@ export default function AboutPage() {
               </StaggerItem>
             ))}
           </StaggerContainer>
-        </section>
-
-        {/* ================================================================
-           3. CURATED DEPARTMENTS SECTION
-        ================================================================ */}
-        <section aria-labelledby="departments-heading">
-          <MotionReveal>
-            <SectionHeading
-              align="center"
-              eyebrow="Curated with purpose"
-              title="Built for what matters"
-              subtitle="We focus on core categories where design, functionality, and longevity make a real difference."
-            />
-          </MotionReveal>
-
-          <StaggerContainer className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FOCUS_CATEGORIES.map(({ icon: Icon, name, desc, to }) => (
-              <StaggerItem key={name} className="h-full">
-                <Link
-                  to={to}
-                  className="group relative flex h-full flex-col justify-between rounded-2xl border bg-card/60 p-6 backdrop-blur-sm card-glow transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-card hover:shadow-lift"
-                >
-                  <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon className="h-5 w-5" aria-hidden />
-                    </div>
-                    <h3 className="mt-4 font-display text-base font-bold text-foreground group-hover:text-primary transition-colors">
-                      {name}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{desc}</p>
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                    Shop {name}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </section>
-
-        {/* ================================================================
-           4. CALL TO ACTION BANNER
-        ================================================================ */}
-        <section aria-labelledby="about-cta-heading">
-          <MotionReveal>
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[#4338ca] to-[#1e1b4b] px-6 py-14 text-center sm:px-12 lg:py-20 shadow-2xl">
-              {/* Decorative elements */}
-              <div aria-hidden className="pointer-events-none absolute inset-0">
-                <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-                <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-accent-glow/20 blur-3xl" />
-              </div>
-
-              <div className="relative mx-auto max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">
-                  Join Thousands of Smart Shoppers
-                </p>
-                <h2
-                  id="about-cta-heading"
-                  className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl lg:text-5xl"
-                >
-                  Ready to discover quality you can trust?
-                </h2>
-                <p className="mx-auto mt-4 max-w-lg text-white/80 leading-relaxed">
-                  Explore thousands of hand-picked products backed by free shipping over ₹50, secure checkout,
-                  and 30-day effortless returns.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                  <MagneticHover strength={0.25}>
-                    <Button
-                      asChild
-                      size="lg"
-                      className="h-12 rounded-full bg-white px-8 text-base font-semibold text-primary shadow-pop transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:shadow-glow active:scale-[0.98]"
-                    >
-                      <Link to="/products">
-                        Start shopping
-                        <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </Button>
-                  </MagneticHover>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="h-12 rounded-full border-white/30 bg-white/10 px-6 text-white backdrop-blur hover:bg-white/20 hover:text-white"
-                  >
-                    <Link to="/categories">Browse categories</Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </MotionReveal>
         </section>
       </div>
     </div>
