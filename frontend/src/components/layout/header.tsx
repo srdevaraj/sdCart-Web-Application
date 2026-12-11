@@ -44,7 +44,6 @@ export function Header() {
   const navigate = useNavigate()
 
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
 
   const cartCount = useCartCount()
@@ -60,7 +59,6 @@ export function Header() {
 
     if (!q) return
 
-    setSearchOpen(false)
     setMobileOpen(false)
 
     navigate(`/products?q=${encodeURIComponent(q)}`)
@@ -187,9 +185,9 @@ export function Header() {
           MAIN HEADER
       ============================================================ */}
       <div className="border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
-        <div className="container flex h-16 items-center justify-between gap-4">
-          {/* Left: Mobile Menu + Brand Logo */}
-          <div className="flex items-center gap-2.5 lg:flex-1">
+        <div className="container flex h-16 items-center gap-3 lg:gap-5">
+          {/* 1. Mobile Menu + Brand Logo */}
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               type="button"
               variant="ghost"
@@ -209,12 +207,20 @@ export function Header() {
             <Logo className="[&_img]:h-10 [&_img]:w-10 [&_img]:rounded-xl transition-opacity duration-200 hover:opacity-85" />
           </div>
 
-          {/* Center: Desktop Navigation */}
+          {/* 2. Search Bar after Logo */}
+          <HeaderSearchForm
+            query={query}
+            onQueryChange={setQuery}
+            onSubmit={submitSearch}
+            className="hidden min-w-0 flex-1 max-w-sm sm:flex lg:max-w-[250px] xl:max-w-[320px]"
+          />
+
+          {/* 3. Desktop Navigation */}
           <nav
             aria-label="Main"
-            className="hidden items-center justify-center lg:flex"
+            className="hidden shrink-0 items-center lg:mx-auto lg:flex"
           >
-            <div className="flex items-center gap-1 rounded-full border border-border/60 bg-muted/50 p-1 shadow-sm">
+            <div className="flex items-center gap-0.5 rounded-full border border-border/60 bg-muted/50 p-1 shadow-sm xl:gap-1">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
@@ -222,7 +228,7 @@ export function Header() {
                   end={link.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200',
+                      'rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200 xl:px-3.5',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                       isActive
                         ? 'bg-background font-semibold text-primary shadow-sm ring-1 ring-border/50'
@@ -236,60 +242,8 @@ export function Header() {
             </div>
           </nav>
 
-          {/* Right: Search, Wishlist, Cart & Account Actions */}
-          <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:flex-1">
-            {/* Search */}
-            {searchOpen ? (
-              <form
-                onSubmit={submitSearch}
-                className="flex items-center gap-1.5 animate-in fade-in slide-in-from-right-2 duration-200"
-                role="search"
-              >
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-
-                  <Input
-                    autoFocus
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search products..."
-                    aria-label="Search products"
-                    className="h-9 w-40 rounded-full border-border bg-muted/50 pl-9 pr-3 text-sm transition-all duration-200 focus-visible:w-48 focus-visible:bg-background sm:w-48 sm:focus-visible:w-56"
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  size="icon"
-                  className="h-9 w-9 shrink-0 rounded-full shadow-sm"
-                  aria-label="Search"
-                >
-                  <Search className="h-4 w-4" />
-                </Button>
-
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setSearchOpen(false)}
-                  className="h-9 w-9 shrink-0 rounded-full text-muted-foreground hover:text-foreground"
-                  aria-label="Close search"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </form>
-            ) : (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => setSearchOpen(true)}
-                className="h-9 w-9 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Open search"
-              >
-                <Search className="h-[18px] w-[18px]" />
-              </Button>
-            )}
+          {/* 4. Right: Wishlist, Cart & Account Actions */}
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
 
             {/* Wishlist */}
             <Button
@@ -443,6 +397,15 @@ export function Header() {
             )}
           </div>
         </div>
+
+        {/* Mobile Search Bar (< sm) */}
+        <div className="container pb-3 sm:hidden">
+          <HeaderSearchForm
+            query={query}
+            onQueryChange={setQuery}
+            onSubmit={submitSearch}
+          />
+        </div>
       </div>
 
       {/* ============================================================
@@ -512,5 +475,42 @@ export function Header() {
         </div>
       )}
     </header>
+  )
+}
+
+function HeaderSearchForm({
+  query,
+  onQueryChange,
+  onSubmit,
+  className,
+}: {
+  query: string
+  onQueryChange: (value: string) => void
+  onSubmit: (e: FormEvent) => void
+  className?: string
+}) {
+  return (
+    <form
+      onSubmit={onSubmit}
+      className={cn('w-full', className)}
+      role="search"
+    >
+      <div className="relative w-full">
+        <Input
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder="Search products..."
+          aria-label="Search products"
+          className="h-10 w-full rounded-full border-border/80 bg-muted/40 pl-4 pr-11 text-sm text-foreground placeholder:text-muted-foreground/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:border-border hover:bg-muted/60 focus-visible:border-primary/50 focus-visible:bg-background focus-visible:shadow-sm focus-visible:ring-2 focus-visible:ring-primary/20"
+        />
+        <button
+          type="submit"
+          aria-label="Search"
+          className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+        >
+          <Search className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
+    </form>
   )
 }

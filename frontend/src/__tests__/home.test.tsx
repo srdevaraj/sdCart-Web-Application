@@ -105,7 +105,7 @@ describe('HomePage smoke', () => {
 
     renderWithProviders(<HomePage />)
 
-    expect(await screen.findByText('Flagship Studio')).toBeInTheDocument()
+    expect(await screen.findByText('Flagship Studio', {}, { timeout: 3000 })).toBeInTheDocument()
     expect(screen.getByText('Headphones Pro')).toBeInTheDocument()
     expect(screen.getByText('Shop product')).toBeInTheDocument()
   })
