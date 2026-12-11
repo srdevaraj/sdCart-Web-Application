@@ -1,6 +1,5 @@
 import { HeroSection } from '@/components/home/hero-section'
 import { CategorySection } from '@/components/home/category-section'
-import { PromoSection } from '@/components/home/promo-section'
 import { BenefitsSection } from '@/components/home/benefits-section'
 import { ProductSection } from '@/components/product/product-section'
 import { useCategories, useProducts } from '@/features/products/hooks'
@@ -55,8 +54,6 @@ export default function HomePage() {
           query={bestSellers}
         />
       </div>
-
-      <PromoSection />
 
       <BenefitsSection />
     </>
